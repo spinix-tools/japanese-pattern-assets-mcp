@@ -9,9 +9,13 @@ from __future__ import annotations
 import json
 import re
 from importlib import resources
+from typing import Annotated
 
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
+from pydantic import Field
+
+AssetId = Annotated[str, Field(description='Item id returned by search_assets, for example "wagara-tile-maker". An unknown id returns an error.')]
 
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 
@@ -165,7 +169,7 @@ def _get(asset_id: str) -> dict:
 
 
 @server.tool(title="Get license", annotations=READ_ONLY)
-def get_license(asset_id: str) -> dict:
+def get_license(asset_id: AssetId) -> dict:
     """License of one item: commercial use, credit, redistribution, and where the wording came from."""
     a = _get(asset_id)
     lic = dict(a["license"])
@@ -177,8 +181,12 @@ def get_license(asset_id: str) -> dict:
 
 
 @server.tool(title="Get AI use", annotations=READ_ONLY)
-def get_ai_use(asset_id: str) -> dict:
-    """Self-declared generative AI use, by step (none / assist / mostly). Not proof."""
+def get_ai_use(asset_id: AssetId) -> dict:
+    """The maker's own declaration of generative AI use, not proof or certification.
+
+    Given per step (image, code, text, ...: none / assist / mostly). Steps are separate:
+    "image: none" does not mean the code was made without AI. A missing step means unknown, not none.
+    """
     a = _get(asset_id)
     out = dict(a["ai_use"])
     out["id"] = asset_id
@@ -187,8 +195,11 @@ def get_ai_use(asset_id: str) -> dict:
 
 
 @server.tool(title="Get store link", annotations=READ_ONLY)
-def get_link(asset_id: str) -> dict:
-    """Store page for the human. Paid items are bought there by the human, not by the agent."""
+def get_link(asset_id: AssetId) -> dict:
+    """Store page link, price and how to get the item. Only returns a link: it does not buy, download or open anything.
+
+    Paid items are bought on that page by the human, not by the agent.
+    """
     a = _get(asset_id)
     price = a["price"]
     return {

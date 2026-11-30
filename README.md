@@ -6,7 +6,7 @@ An MCP server that lets AI agents (Claude, Cursor, Codex and others) find Japane
 
 It never sells or downloads anything by itself. Free items point to their download page; paid items point to the store page (itch.io or Gumroad), where the human decides and buys. It makes no network calls: the catalog is a JSON file inside the package.
 
-Version 0.2.10 — also a Claude Code plugin (see Install). Price, link and license of every item re-checked on its store page on 2026-11-25. 14 items: 9 by Spinix Tools, and 5 free Japanese-themed packs by other makers, listed by link only (files stay on the maker's page; follow the maker's license — some require credit, one is non-commercial only). Prices can change; the store page is always the source of truth.
+Version 0.2.11 — also a Claude Code plugin (see Install). 0.2.11 only rewords two tool descriptions (get_ai_use, get_link) so agents do not mix up what they return; the catalog is unchanged. Price, link and license of every item re-checked on its store page on 2026-11-25. 14 items: 9 by Spinix Tools, and 5 free Japanese-themed packs by other makers, listed by link only (files stay on the maker's page; follow the maker's license — some require credit, one is non-commercial only). Prices can change; the store page is always the source of truth.
 
 ## Tools
 
