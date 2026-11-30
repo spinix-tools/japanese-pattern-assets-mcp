@@ -16,7 +16,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 CATALOG_PATH = os.path.join(HERE, "skills", "find-japanese-pattern-assets", "references", "catalog.json")
 SERVER_NAME = "japanese-pattern-assets"
-SERVER_VERSION = "0.3.2"
+SERVER_VERSION = "0.3.3"
 SUPPORTED_PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
 
 with open(CATALOG_PATH, encoding="utf-8") as f:
@@ -76,8 +76,8 @@ TOOLS = [
         "annotations": READ_ONLY,
     },
     {"name": "get_license", "title": "Get license", "description": "License of one item: commercial use, credit, redistribution, and where the wording came from. Warns when it still needs checking.", "inputSchema": ID_SCHEMA, "annotations": READ_ONLY},
-    {"name": "get_ai_use", "title": "Get AI use", "description": "Self-declared generative AI use by step (none / assist / mostly). Not proof. Unknown is kept apart from none.", "inputSchema": ID_SCHEMA, "annotations": READ_ONLY},
-    {"name": "get_link", "title": "Get store link", "description": "Store page, price and how to get the item. Paid items are bought there by the person, not by the agent.", "inputSchema": ID_SCHEMA, "annotations": READ_ONLY},
+    {"name": "get_ai_use", "title": "Get AI use", "description": "The maker's own declaration of generative AI use, not proof or certification. Given per step (image, code, text, ...: none / assist / mostly). Steps are separate: \"image: none\" does not mean the code was made without AI. A missing step means unknown, not none.", "inputSchema": ID_SCHEMA, "annotations": READ_ONLY},
+    {"name": "get_link", "title": "Get store link", "description": "Store page link, price and how to get the item. Only returns a link: it does not buy, download or open anything. Paid items are bought on that page by the person, not by the agent.", "inputSchema": ID_SCHEMA, "annotations": READ_ONLY},
 ]
 
 
