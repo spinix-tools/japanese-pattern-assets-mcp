@@ -46,7 +46,7 @@ INSTRUCTIONS = (
 )
 
 READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
-ID_SCHEMA = {"type": "object", "properties": {"asset_id": {"type": "string", "description": "id from search_assets"}}, "required": ["asset_id"]}
+ID_SCHEMA = {"type": "object", "properties": {"asset_id": {"type": "string", "description": "Item id returned by search_assets, for example \"wagara-tile-maker\". An unknown id returns an error."}}, "required": ["asset_id"]}
 TOOLS = [
     {
         "name": "search_assets",
